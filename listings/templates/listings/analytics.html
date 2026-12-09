@@ -1,0 +1,54 @@
+{% extends "listings/base.html" %}
+
+{% block title %}Талдау — RealtyScope{% endblock %}
+
+{% block content %}
+<h1>Pandas статистикалық талдауы</h1>
+<p class="subtitle">Дерекқордағы хабарландырулардың нақты уақыттағы агрегатталған көрсеткіштері.</p>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Барлық хабарландыру</div>
+        <div class="kpi-value">{{ stats.total }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Орташа баға</div>
+        <div class="kpi-value">{{ stats.avg_price }} ₸</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Ең жоғары баға</div>
+        <div class="kpi-value">{{ stats.max_price }} ₸</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Түнгі уақыт (22:00–06:00)</div>
+        <div class="kpi-value">{{ stats.night_count }}</div>
+    </div>
+</section>
+
+<section class="grid-2">
+    <div class="panel">
+        <h2>Аудандар бойынша үлес</h2>
+        {{ district_table|safe }}
+    </div>
+    <div class="panel">
+        <h2>Нысан түрлері бойынша үлес</h2>
+        {{ kind_table|safe }}
+    </div>
+</section>
+
+<section class="panel" style="margin-bottom: 26px;">
+    <h2>Аудандар бойынша баға статистикасы</h2>
+    {{ price_stats_table|safe }}
+</section>
+
+<section class="panel">
+    <h2>Баға шегі бойынша іріктеу</h2>
+    <form method="get" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:14px; font-weight:500;">Ең төменгі баға (₸):
+            <input type="number" name="threshold" value="{{ threshold }}" min="0">
+        </label>
+        <button type="submit" class="btn">Қайта есептеу</button>
+    </form>
+    {{ expensive_table|safe }}
+</section>
+{% endblock %}

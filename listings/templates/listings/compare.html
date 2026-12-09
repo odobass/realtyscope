@@ -1,0 +1,83 @@
+{% extends "listings/base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2>Жылжымайтын мүліктерді салыстыру ({{ items|length }}/4)</h2>
+        {% if items %}
+            <a href="/compare/clear/" class="btn-clear">Тізімді тазалау</a>
+        {% endif %}
+    </div>
+
+    {% if items %}
+        <div style="overflow-x: auto;">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>Сипаттама</th>
+                        {% for entry in items %}
+                            <th>
+                                {{ entry.obj.listing_code }}
+                                <div style="margin-top: 6px;">
+                                    <a href="/compare/toggle/{{ entry.obj.pk }}/?next=/compare/" class="remove-link">✕ Алып тастау</a>
+                                </div>
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Аудан</strong></td>
+                        {% for entry in items %}
+                            <td>{{ entry.district }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Нысан түрі</strong></td>
+                        {% for entry in items %}
+                            <td>{{ entry.kind }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Бөлме саны</strong></td>
+                        {% for entry in items %}
+                            <td class="{% if max_rooms and entry.obj.rooms == max_rooms %}best-cell{% endif %}">
+                                {{ entry.obj.rooms }}
+                                {% if max_rooms and entry.obj.rooms == max_rooms %}
+                                    <span class="badge-best">Ең кең</span>
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Бағасы</strong></td>
+                        {% for entry in items %}
+                            <td class="{% if min_price and entry.obj.price == min_price %}best-cell{% endif %}">
+                                <strong>{{ entry.obj.price }} ₸</strong>
+                                {% if min_price and entry.obj.price == min_price %}
+                                    <span class="badge-best">Ең тиімді баға</span>
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Жарияланған уақыты</strong></td>
+                        {% for entry in items %}
+                            <td>{{ entry.obj.listed_at|date:"d.m.Y H:i" }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Сипаттамасы</strong></td>
+                        {% for entry in items %}
+                            <td>{{ entry.obj.description|default:"—" }}</td>
+                        {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Салыстыру тізімі әзірге бос. Басты беттен 2–4 хабарландырудың жанындағы <strong>«+ Салыстыру»</strong> батырмасын басып таңдаңыз.</p>
+        <a href="/" class="btn-compare active" style="display: inline-block; margin-top: 10px;">Тізімге өту</a>
+    {% endif %}
+</div>
+{% endblock %}

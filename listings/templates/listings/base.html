@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RealtyScope{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'listings/style.css' %}?v=2">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="{% url 'listing_list' %}" class="brand">
+                <span class="brand-dot"></span> RealtyScope
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'listing_list' %}">Тізім</a>
+                <a href="{% url 'analytics' %}">Талдау (Pandas)</a>
+                <a href="{% url 'charts' %}">Графиктер</a>
+                <a href="{% url 'upload' %}">CSV жүктеу</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
+<a href="/compare/">
+    Салыстыру
+    {% if request.session.compare_ids %}
+        ({{ request.session.compare_ids|length }})
+    {% endif %}
+</a>

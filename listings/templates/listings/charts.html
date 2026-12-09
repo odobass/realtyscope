@@ -1,0 +1,24 @@
+{% extends "listings/base.html" %}
+{% load static %}
+
+{% block title %}Графиктер — RealtyScope{% endblock %}
+
+{% block content %}
+<h1>Matplotlib визуалды аналитикасы</h1>
+<p class="subtitle">Графиктер әр ашылғанда жаңартылып, <code>listings/static/listings/charts/</code> қалтасына PNG ретінде сақталады.</p>
+
+<section class="grid-2">
+    <div class="chart-card">
+        <img src="{% static charts.by_district %}?v={{ stamp }}" alt="Аудандар бойынша бағаналы график">
+    </div>
+    <div class="chart-card">
+        <img src="{% static charts.by_kind %}?v={{ stamp }}" alt="Нысан түрлері бойынша диаграмма">
+    </div>
+    <div class="chart-card">
+        <img src="{% static charts.per_day %}?v={{ stamp }}" alt="Күн сайынғы хабарландырулар графигі">
+    </div>
+    <div class="chart-card">
+        <img src="{% static charts.avg_price %}?v={{ stamp }}" alt="Аудандар бойынша орташа баға графигі">
+    </div>
+</section>
+{% endblock %}

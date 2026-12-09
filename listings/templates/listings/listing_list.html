@@ -1,0 +1,105 @@
+{% extends "listings/base.html" %}
+
+{% block title %}Хабарландырулар тізімі — RealtyScope{% endblock %}
+
+{% block content %}
+    <h1>RealtyScope — Жылжымайтын мүлік тізімі</h1>
+
+    <form method="get" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px; align-items:flex-end;">
+        <label>Аудан:<br>
+            <select name="district">
+                <option value="">Барлығы</option>
+                {% for value, label in districts %}
+                <option value="{{ value }}" {% if value == selected.district %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Түрі:<br>
+            <select name="kind">
+                <option value="">Барлығы</option>
+                {% for value, label in kinds %}
+                <option value="{{ value }}" {% if value == selected.kind %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Күні:<br>
+            <input type="date" name="date" value="{{ selected.date }}">
+        </label>
+
+        <label>Сұрыптау:<br>
+            <select name="ordering">
+                <option value="">Жаңасы алдымен (-listed_at)</option>
+                <option value="listed_at" {% if selected.ordering == "listed_at" %}selected{% endif %}>Ескісі алдымен</option>
+                <option value="-listed_at" {% if selected.ordering == "-listed_at" %}selected{% endif %}>Жаңасы алдымен</option>
+                <option value="price" {% if selected.ordering == "price" %}selected{% endif %}>Бағасы (арзаннан)</option>
+                <option value="-price" {% if selected.ordering == "-price" %}selected{% endif %}>Бағасы (қымбаттан)</option>
+            </select>
+        </label>
+
+        <label>Іздеу:<br>
+            <input type="text" name="q" value="{{ selected.q }}" placeholder="Код немесе сипаттама...">
+        </label>
+
+        <button type="submit" class="btn">Сүзу</button>
+        <a href="{% url 'listing_list' %}">Тазалау</a>
+    </form>
+
+    <p>Табылды: <b>{{ page_obj.paginator.count }}</b></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Уақыты</th>
+                <th>Коды</th>
+                <th>Аудан</th>
+                <th>Түрі</th>
+                <th>Бөлме</th>
+                <th>Бағасы</th>
+                <th>Әрекет</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in page_obj %}
+            <tr>
+                <td>
+                    {{ item.listed_at|date:"d.m.Y H:i:s" }}
+                    {% if item.is_night %}<span style="background:#e0e7ff; color:#3730a3; padding:2px 6px; border-radius:4px; font-size:12px;">түнгі</span>{% endif %}
+                </td>
+                <td>{{ item.listing_code }}</td>
+                <td>{{ item.district_label }}</td>
+                <td>{{ item.kind_label }}</td>
+                <td>{{ item.rooms }}</td>
+                <td>{{ item.price }} ₸</td>
+                <td>
+                    <a class="btn" href="{% url 'listing_detail' item.listing_code %}">Толығырақ</a><a href="/compare/toggle/{{ item.pk }}/"
+   class="btn-compare {% if item.pk in request.session.compare_ids %}active{% endif %}">
+    {% if item.pk in request.session.compare_ids %}
+        ✓ Таңдалды
+    {% else %}
+        + Салыстыру
+    {% endif %}
+</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Іздеу шарттарына сәйкес хабарландыру табылмады.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if page_obj.has_other_pages %}
+    <div style="margin-top:16px; display:flex; gap:14px; align-items:center;">
+        {% if page_obj.has_previous %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">‹ Алдыңғы</a>
+        {% endif %}
+        <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Келесі ›</a>
+        {% endif %}
+    </div>
+    {% endif %}
+{% endblock %}

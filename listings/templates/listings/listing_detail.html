@@ -1,0 +1,17 @@
+{% extends "listings/base.html" %}
+
+{% block title %}{{ item.listing_code }} — Толығырақ{% endblock %}
+
+{% block content %}
+    <h1>Хабарландыру № {{ item.listing_code }}</h1>
+    <ul>
+        <li><b>Жарияланған уақыты:</b> {{ item.listed_at|date:"d.m.Y H:i:s" }} {% if item.is_night %}(түнгі уақыт){% endif %}</li>
+        <li><b>Аудан:</b> {{ item.district_label }}</li>
+        <li><b>Нысан түрі:</b> {{ item.kind_label }}</li>
+        <li><b>Бөлме саны:</b> {{ item.rooms }}</li>
+        <li><b>Бағасы:</b> {{ item.price }} ₸</li>
+        <li><b>Сипаттама:</b> {{ item.description }}</li>
+    </ul>
+
+    <a class="back-link" href="{% url 'listing_list' %}">← Артқа (Тізімге қайту)</a>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "listings/base.html" %}
+
+{% block title %}CSV жүктеу — RealtyScope{% endblock %}
+
+{% block content %}
+<h1>Хабарландыруларды CSV файлынан жүктеу</h1>
+<p class="subtitle">Файл Pandas арқылы тексеріліп, қате жолдар сүзіледі және жарамды деректер базаға қосылады.</p>
+
+<div class="panel" style="margin-bottom: 24px;">
+    <p style="margin-top:0; font-size:14px;">
+        Файл UTF-8 кодтауында болуы тиіс. Міндетті бағандар:
+        <code>listing_code, listed_at, district, kind, rooms, price, description</code>.
+        Уақыт форматы: <code>2026-10-15 14:30:00</code>.
+    </p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Жүктеу және тазалау</button>
+    </form>
+</div>
+
+{% if report %}
+<div class="panel">
+    <h2>Тазалау есебі</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Тексеру көрсеткіші</th>
+                <th>Саны</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Файлдағы барлық жол</td><td>{{ report.total }}</td></tr>
+            <tr><td>Уақыты жарамсыз</td><td>{{ report.invalid_timestamp }}</td></tr>
+            <tr><td>Ауданы немесе түрі жарамсыз</td><td>{{ report.invalid_category }}</td></tr>
+            <tr><td>Бағасы немесе бөлме саны жарамсыз</td><td>{{ report.invalid_numbers }}</td></tr>
+            <tr><td>Файл ішінде қайталанған жол</td><td>{{ report.duplicates }}</td></tr>
+            <tr><td>Базада бұрыннан бар (өткізілді)</td><td>{{ report.already_in_db }}</td></tr>
+            <tr><td><b>Базаға жаңадан сақталды</b></td><td><b>{{ report.saved }}</b></td></tr>
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
